@@ -31,7 +31,7 @@ public class DeliveryLoader {
             if (parts[2].isEmpty()) {
                 throw new IllegalArgumentException(where + "striker name is missing");
             }
-            // Extras are blank or a code plus runs: wd, nb, b or lb, e.g. wd1 or b3.
+            // Extras are blank or a code plus runs: wd, nb, b or lb, e.g. wd1 or b3. Anything else is an error.
             if (!parts[4].isEmpty() && !parts[4].matches("(wd|nb|b|lb)\\d+")) {
                 throw new IllegalArgumentException(where + "unknown extra '" + parts[4] + "'");
             }

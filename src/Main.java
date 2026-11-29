@@ -21,6 +21,7 @@ public class Main {
         int target = 160;
         int stakesLevel = 4;
 
+        // With no arguments the demo match runs, so a fresh clone works without any setup beyond the Gson jar.
         if (args.length == 0) {
             System.out.println("No arguments: replaying Kohli vs Pakistan, 2022 (target 160, stakes level 4).");
         } else if (args.length == 3) {

@@ -15,6 +15,7 @@ public class BaselineTable {
 
             }
             
+            // New or unknown batters get a typical T20 rate instead of crashing; Main reports who used it.
             return defaultStrikeRate;
 
         }
