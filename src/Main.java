@@ -17,14 +17,16 @@ public class Main {
     static Set<String> defaulted = new LinkedHashSet<>();
 
     public static void main(String[] args) {
+        
         String csvPath = "data/match_kohli_pak_2022.csv";
         int target = 160;
         int stakesLevel = 4;
+        boolean rivalry = false;
 
         // With no arguments the demo match runs, so a fresh clone works without any setup beyond the Gson jar.
         if (args.length == 0) {
             System.out.println("No arguments: replaying Kohli vs Pakistan, 2022 (target 160, stakes level 4).");
-        } else if (args.length == 3) {
+        } else if (args.length == 3 || args.length == 4) {
             csvPath = args[0];
             try {
                 target = Integer.parseInt(args[1]);
@@ -34,13 +36,24 @@ public class Main {
                 printUsage();
                 return;
             }
+            if (args.length == 4) {
+                
+                if (!args[3].equals("rivalry")) {
+                    
+                    printUsage();
+                    return;
+            }
+                
+            rivalry = true;
+}
         } else {
             printUsage();
             return;
         }
 
         try {
-            replay(csvPath, target, stakesLevel);
+            replay(csvPath, target, stakesLevel, rivalry);
+
         } catch (IOException e) {
             System.out.println("Could not read a data file: " + e.getMessage());
         } catch (IllegalArgumentException | JsonParseException e) {
@@ -49,11 +62,11 @@ public class Main {
     }
 
     static void printUsage() {
-        System.out.println("Usage: java -cp out:lib/gson-2.11.0.jar Main [<deliveries.csv> <target> <stakesLevel>]");
+        System.out.println("Usage: java -cp out:lib/gson-2.11.0.jar Main [<deliveries.csv> <target> <stakesLevel> [rivalry]]");
         System.out.println("With no arguments, replays Kohli vs Pakistan (2022).");
     }
 
-    static void replay(String csvPath, int target, int stakesLevel) throws IOException {
+    static void replay(String csvPath, int target, int stakesLevel, boolean rivalry) throws IOException {
         Gson gson = new Gson();
         StakesTable stakesTable = gson.fromJson(Files.readString(Path.of("data/stakes.json")), StakesTable.class);
         baselines = gson.fromJson(Files.readString(Path.of("data/baselines.json")), BaselineTable.class);
@@ -66,7 +79,7 @@ public class Main {
             throw new IllegalArgumentException("Target must be at least 1");
         }
 
-        double stakes = stakesTable.getMultiplier(stakesLevel);
+        double stakes = stakesTable.getMultiplier(stakesLevel, rivalry);
         Map<String, PressureBucket> buckets = new HashMap<>();
 
         int teamRuns = 0;
