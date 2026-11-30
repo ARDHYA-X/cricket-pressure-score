@@ -4,9 +4,9 @@ A Java program that scores, from 2 to 9, how much pressure each batter is under 
 
 ## The Problem
 
-Cricket is the 2nd biggest sport in the world, and ever so often in a T20 match has a moment where one batter is carrying the whole game on his shoulders. Everyone calls it "pressure", but this pressure cannot be quantified. Whatever exists is only for the whole team, which does not give us workable data,
+Cricket is the 2nd biggest sport in the world, and ever so often a T20 match has a moment where one batter is carrying the whole game on his shoulders. Everyone calls it "pressure", but this pressure cannot be quantified. Whatever exists is only for the whole team, which does not give us workable data.
 
-This project scores each batter separately, against his own career strike rate, so the two batters at the crease have different numbers. The goal is to eventually collect data using this pressure score to set targets like - "If this batter doesn't score a boundary in the next 3 balls, the chance of getting him out is 74%".
+This project scores each batter separately, against his own career strike rate, so the two batters at the crease have different numbers. The goal is to eventually collect data using this pressure score to set targets for example - "If this batter doesn't score a boundary in the next 3 balls, the chance of getting him out on the 4th ball is 74%".
 
 ## How It Works
 
@@ -37,7 +37,7 @@ All were tuned against one match (Kohli vs Pakistan, T20 World Cup 2022) so that
 | Situation weight | 6.2 | `PressureScore` |
 | Default career strike rate | 135.0 | `data/baselines.json` |
 
-The default strike rate is 135 aas it is a standard conventional strike rate in T20s. The par rate is 9.0 for the same reason.
+The default strike rate is 135 because it is a typical T20 rate. The par rate is 9.0 runs an over (a strike rate of 150) because I tuned it so that the first balls of a chase aren’t scored as pressured before there’s any data.
 
 ## Tech Stack
 
